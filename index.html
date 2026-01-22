@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI TikTok Viral Prompt Generator | High-End Creator Tool</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Anuphan', sans-serif; background-color: #f8fafc; }
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .gradient-btn { background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%); transition: all 0.3s ease; }
+        .gradient-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4); }
+        select, input, textarea { border: 1px solid #e2e8f0 !important; border-radius: 12px !important; padding: 12px !important; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-gray-900 mb-2">TikTok Product Review Prompt Studio</h1>
+            <p class="text-gray-500">สร้าง Prompt รีวิวสินค้าระดับโลก ด้วยระบบ AI Logic 1,000+ รูปแบบบทพูด</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="glass-card p-6 rounded-3xl shadow-xl">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">ชื่อสินค้า</label>
+                        <input type="text" id="prodName" class="w-full" placeholder="เช่น เซรั่มหน้าใส Vit C">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">รายละเอียดสินค้า (จุดเด่น)</label>
+                        <textarea id="prodDetail" class="w-full h-24" placeholder="บอกจุดเด่นสินค้าสั้นๆ..."></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1">โมเดลรีวิว (Gender Logic)</label>
+                        <div class="grid grid-cols-2 gap-4">
+                            <button onclick="setGender('male')" id="btnMale" class="border-2 py-2 rounded-xl border-indigo-500 text-indigo-600 bg-indigo-50 font-bold">ชาย (ครับ)</button>
+                            <button onclick="setGender('female')" id="btnFemale" class="border-2 py-2 rounded-xl border-gray-200 text-gray-400 font-bold">หญิง (ค่ะ/นะคะ)</button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">โทนคลิป (50 แบบ)</label>
+                            <select id="clipTone" class="w-full"></select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">กลุ่มเป้าหมาย (50 แบบ)</label>
+                            <select id="targetAudience" class="w-full"></select>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">สไตล์เสียง Model (50 แบบ)</label>
+                            <select id="voiceStyle" class="w-full"></select>
+                        </div>
+                    </div>
+
+                    <button onclick="generatePrompt()" class="w-full gradient-btn text-white font-bold py-4 rounded-2xl text-lg mt-6">
+                        GENERATE GLOBAL PROMPT ✨
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-4">
+                <div class="bg-gray-900 rounded-3xl p-6 shadow-2xl h-full relative overflow-hidden">
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-indigo-400 text-sm font-mono font-bold uppercase tracking-widest">JSON Output (Ready for AI)</span>
+                        <button onclick="copyJSON()" class="text-white text-xs bg-gray-700 px-3 py-1 rounded-lg hover:bg-gray-600 transition">Copy Code</button>
+                    </div>
+                    <pre id="jsonOutput" class="text-green-400 text-sm font-mono overflow-auto h-[500px] leading-relaxed">ข้อมูลจะแสดงที่นี่หลังจากกดปุ่ม Generate...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedGender = 'male';
+
+        // Data for Options
+        const tones = ["Luxury & Elegant", "Street Viral", "Hyper-Fast Cut", "POV Emotional", "ASMR Focused", "Scientific Proof", "High-Energy Sale", "Minimalist Aesthetic", "Candid Discovery", "Cinematic Storytelling", "Cyberpunk Style", "Cozy Home Vibes", "Futuristic Tech", "Summer Refreshing", "Professional CEO", "Funny & Satire", "Intimate Confession", "Extreme Sports", "Old Money Style", "90s Retro", "Vibrant Pop", "Dark Moody Noir", "Nature Inspired", "UGC Style", "Boutique Fashion", "Tech Reviewer", "Gamer Energy", "Traveler Adventure", "Morning Routine", "Night Routine", "Work Out Grind", "Chef Passion", "Artist Creative", "Doctor Trusted", "Parenting Life", "Pet Lover Cute", "Skincare Ritual", "Fashion Runway", "Automotive Power", "Investment Smart", "Spiritual Peace", "Student Success", "Office Hustle", "Party Hype", "Romantic Date", "Hidden Gem", "Real Result Compare", "Behind the Scenes", "Unboxing Magic", "Final Verdict"];
+        
+        const audiences = ["Gen Z Trendsetters", "Business Owners", "Skin Care Addicts", "Gym Rats", "Working Moms", "Gadget Lovers", "Students on Budget", "Luxury Shoppers", "Home Decorators", "Pet Parents", "Frequent Travelers", "Gamers", "Coffee Lovers", "Sustainability Conscious", "Freelancers", "Night Owls", "Early Birds", "Tech Enthusiasts", "Fashionistas", "Fitness Newbies", "Home Cooks", "Professional Photographers", "Crypto Traders", "Movie Buffs", "Adventure Seekers", "Beauty Minimalists", "Plant Parents", "Self-Care Advocates", "Car Enthusiasts", "Bookworms", "Music Producers", "Digital Nomads", "Small Business Owners", "Health Conscious", "Marathon Runners", "Social Media Influencers", "College Freshmen", "Retired Active", "Startup Founders", "Art Collectors", "Yoga Practitioners", "DIY Crafters", "Sneakerheads", "Gourmet Foodies", "Remote Workers", "Eco-Warriors", "Modern Dads", "Bridal Planners", "Anime Fans", "Concert Goers"];
+
+        const voices = ["Excited & Energetic", "Deep & Trustworthy", "Soft & Whispering", "Fast & Punchy", "Sophisticated & Calm", "Friendly & Helpful", "Authoritative", "Mysterious", "Cheerful", "Emotional & Sincere", "Sarcastic & Witty", "Persuasive Hero", "Inspirational", "Chill & Relaxed", "Child-like Joy", "Elegant Lady", "Gentle Man", "Urban Cool", "Corporate Pro", "Vintage Radio", "AI Cyber Voice", "High-Pitch Happy", "Dynamic Storyteller", "Quiet Luxury", "Bold & Brave", "Sweet & Cute", "Strict & Honest", "Laidback Surfer", "Hustler Energy", "Zen Master", "Passionate Teacher", "Vibrant Youth", "Smooth Jazz Tone", "Sporty & Breathless", "Dreamy & Ethereal", "Fast-Talk Sales", "Empathetic Friend", "Confident Leader", "Warm & Fuzzy", "Sharp & Edgy", "Melodic & Flowy", "Hard-Hitting", "Playful Child", "Wise Elder", "Robot Chic", "Street Smart", "Graceful & Polished", "Gritty & Raw", "Bright & Sunny", "Action Hero"];
+
+        // Populate Selects
+        function populateSelect(id, array) {
+            const select = document.getElementById(id);
+            array.forEach(item => {
+                let opt = document.createElement('option');
+                opt.value = item;
+                opt.innerHTML = item;
+                select.appendChild(opt);
+            });
+        }
+
+        populateSelect('clipTone', tones);
+        populateSelect('targetAudience', audiences);
+        populateSelect('voiceStyle', voices);
+
+        function setGender(g) {
+            selectedGender = g;
+            document.getElementById('btnMale').className = g === 'male' ? 'border-2 py-2 rounded-xl border-indigo-500 text-indigo-600 bg-indigo-50 font-bold' : 'border-2 py-2 rounded-xl border-gray-200 text-gray-400 font-bold';
+            document.getElementById('btnFemale').className = g === 'female' ? 'border-2 py-2 rounded-xl border-indigo-500 text-indigo-600 bg-indigo-50 font-bold' : 'border-2 py-2 rounded-xl border-gray-200 text-gray-400 font-bold';
+        }
+
+        function generatePrompt() {
+            const prodName = document.getElementById('prodName').value || "สินค้าพรีเมียม";
+            const prodDetail = document.getElementById('prodDetail').value || "คุณภาพสูง ทันสมัย";
+            const tone = document.getElementById('clipTone').value;
+            const audience = document.getElementById('targetAudience').value;
+            const voice = document.getElementById('voiceStyle').value;
+
+            const particles = selectedGender === 'male' ? { end: "ครับ", ja: "ครับผม" } : { end: "ค่ะ", ja: "นะคะ" };
+
+            // Scripts Logic (Randomized from templates)
+            const scene1Hooks = [
+                `ไอเทมที่ต้องมีตอนนี้เลย! ${prodName} ตัวนี้เปลี่ยนชีวิตมาก${particles.end}`,
+                `ดูนี่นะ... ใครจะเชื่อว่า ${prodName} จะทำได้ขนาดนี้${particles.end}`,
+                `เลิกมองข้ามสิ่งนี้ไปได้เลย ถ้าคุณยังไม่เคยลอง ${prodName}${particles.end}`,
+                `ความลับของมือโปรอยู่ที่นี่แล้ว ${prodName} คือที่สุด${particles.end}`
+            ];
+
+            const scene2Values = [
+                `จุดที่เจ๋งที่สุดคือ ${prodDetail} มันทำงานได้สมูทมาก${particles.ja}`,
+                `สัมผัสคือดีมาก ${prodDetail} ออกแบบมาเพื่อคนยุคใหม่จริงๆ${particles.end}`,
+                `ลองดูความละเอียดของมันสิ ${prodDetail} คุณภาพระดับ High-End${particles.ja}`,
+                `ไม่ผิดหวังเลยกับฟีเจอร์นี้ ${prodDetail} ตอบโจทย์ทุกการใช้งาน${particles.end}`
+            ];
+
+            const scene3CTAs = [
+                `ของมันต้องมีจริงๆ กดที่ตะกร้าด่วนก่อนของจะหมด${particles.ja}`,
+                `ไม่อยากให้พลาด ราคานี้กับคุณภาพแบบนี้ คุ้มที่สุดแล้ว${particles.end}`,
+                `ถ้าคุณรักตัวเอง ต้องจัด ${prodName} ไปใช้ด่วนเลย${particles.ja}`,
+                `สิบปากว่าไม่เท่าตาเห็น สั่งไปลองกันเลยตอนนี้${particles.end}`
+            ];
+
+            const getRandom = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+            const json = {
+                "project_config": {
+                    "ratio": "9:16",
+                    "total_duration": "24s",
+                    "resolution": "4K Cinematic",
+                    "model_gender": selectedGender,
+                    "global_tone": tone,
+                    "target_audience": audience
+                },
+                "scenes": [
+                    {
+                        "id": 1,
+                        "duration": "8s",
+                        "camera_angle": "Dynamic Close-up with shallow depth of field, panning around the product",
+                        "visual": `High-end cinematography, ${selectedGender === 'male' ? 'Male' : 'Female'} model holding ${prodName} with professional lighting. Product is in focus, no text on screen. Hands and body are perfectly rendered, no clipping.`,
+                        "script": getRandom(scene1Hooks),
+                        "audio_sfx": `Ambient ${tone} background music, crisp product handling sound`
+                    },
+                    {
+                        "id": 2,
+                        "duration": "8s",
+                        "camera_angle": "Wide to Medium shot, changing perspective every 2 seconds (Kinetic cut)",
+                        "visual": `Model demonstrating ${prodName} in real-world context: ${prodDetail}. The environment matches the ${tone} style. Professional grading, cinematic movement.`,
+                        "script": getRandom(scene2Values),
+                        "audio_sfx": "Action-based sound effects (whoosh, click, or soft pop), upbeat tempo"
+                    },
+                    {
+                        "id": 3,
+                        "duration": "8s",
+                        "camera_angle": "Extreme Close-up on product details followed by a confident model smile at camera (POV)",
+                        "visual": `Final reveal of ${prodName}. Model looking directly at camera with high confidence. Smooth transition, zero distortion. High-end lifestyle background.`,
+                        "script": getRandom(scene3CTAs),
+                        "audio_sfx": "Rising intensity in music, satisfying click sound at the end"
+                    }
+                ],
+                "technical_rules": [
+                    "No text overlays in all scenes",
+                    "Consistent product geometry (100% resemblance)",
+                    "No hand-through-object artifacts",
+                    "Cinematic lighting and color grading",
+                    "Smooth frame interpolation between scenes"
+                ]
+            };
+
+            document.getElementById('jsonOutput').innerText = JSON.stringify(json, null, 4);
+        }
+
+        function copyJSON() {
+            const text = document.getElementById('jsonOutput').innerText;
+            navigator.clipboard.writeText(text);
+            alert('คัดลอก JSON ไปยัง Clipboard แล้ว!');
+        }
+
+        // Initialize first generate
+        window.onload = generatePrompt;
+    </script>
+</body>
+</html>
